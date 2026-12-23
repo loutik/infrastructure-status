@@ -53,8 +53,6 @@ endpoints:
     group: "Compute"
     url: "icmp://pve1.infra.loutik.fr"
     display-name: "Hyperviseur 1"
-    client:
-      dns-resolver: "udp://10.0.13.1:53"
     interval: 10s
     conditions:
       - "[CONNECTED] == true"
@@ -63,8 +61,6 @@ endpoints:
     group: "Compute"
     url: "icmp://pve2.infra.loutik.fr"
     display-name: "Hyperviseur 2"
-    client:
-      dns-resolver: "udp://10.0.13.1:53"
     interval: 10s
     conditions:
       - "[CONNECTED] == true"
@@ -73,15 +69,13 @@ endpoints:
     group: "Compute"
     url: "icmp://pve3.infra.loutik.fr"
     display-name: "Hyperviseur 3"
-    client:
-      dns-resolver: "udp://10.0.13.1:53"
     interval: 10s
     conditions:
       - "[CONNECTED] == true"
 
   # GROUPE : Network
   - name: NS1 (Autoritaire)
-    url: "10.0.13.1"
+    url: "10.0.12.1"
     interval: 10s
     dns:
       query-name: "ns1.infra.loutik.fr"
@@ -91,7 +85,7 @@ endpoints:
       - "[DNS_RCODE] == NOERROR"
 
   - name: NS2 (Autoritaire)
-    url: "10.0.13.2"
+    url: "10.0.12.2"
     interval: 10s
     dns:
       query-name: "ns2.infra.loutik.fr"
@@ -101,7 +95,7 @@ endpoints:
       - "[DNS_RCODE] == NOERROR"
 
   - name: DNS1 (Récursif)
-    url: "10.0.13.253"
+    url: "10.0.12.253"
     interval: 10s
     dns:
       query-name: "ns2.infra.loutik.fr"
@@ -111,7 +105,7 @@ endpoints:
       - "[DNS_RCODE] == NOERROR"
       
   - name: DNS2 (Récursif)
-    url: "10.0.13.252"
+    url: "10.0.12.252"
     interval: 10s
     dns:
       query-name: "ns2.infra.loutik.fr"
