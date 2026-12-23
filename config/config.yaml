@@ -75,6 +75,7 @@ endpoints:
 
   # GROUPE : Network
   - name: NS1 (Autoritaire)
+    group: Network
     url: "10.0.12.1"
     interval: 10s
     dns:
@@ -86,6 +87,7 @@ endpoints:
 
   - name: NS2 (Autoritaire)
     url: "10.0.12.2"
+    group: Network
     interval: 10s
     dns:
       query-name: "ns2.infra.loutik.fr"
@@ -96,6 +98,7 @@ endpoints:
 
   - name: DNS1 (Récursif)
     url: "10.0.12.253"
+    group: Network
     interval: 10s
     dns:
       query-name: "ns2.infra.loutik.fr"
@@ -106,6 +109,7 @@ endpoints:
       
   - name: DNS2 (Récursif)
     url: "10.0.12.252"
+    group: Network
     interval: 10s
     dns:
       query-name: "ns2.infra.loutik.fr"
